@@ -104,8 +104,9 @@ part "{'入力と写しの車' if B else '答えの車'}" {{
     # 彫り込みは位置ごとに小さな平面で切る (22枚)
     txt=[]
     for v in range(22):
-        hh=3.9 if labels[v%11]==10 else 4.8
-        txt.append(f'turn(text("{labels[v%11]}", height: {hh} mm, font: bold, at: [0, {-hh/2} mm], align: center), side * -90 deg)')
+        # 10 は幅が7 mm の帯に収まらないので、線の幅1 mm の細長い字を自分で描く
+        ten="(rect(1 mm, 5.6 mm, center: [-1.7 mm, 0]) + rect(0.8 mm, 1 mm, center: [-2.4 mm, 2.3 mm]) + (rect(3.1 mm, 5.6 mm, center: [1.25 mm, 0], corner: 1.5 mm) - rect(1.1 mm, 3.6 mm, center: [1.25 mm, 0], corner: 0.5 mm)))"
+        txt.append(f'turn({ten}, side * -90 deg)' if labels[v%11]==10 else f'turn(text("{labels[v%11]}", height: 5.6 mm, font: bold, at: [0, -2.8 mm], align: center), side * -90 deg)')
     arcs=[]
     circ=2*math.pi*25.5
     for v in range(22):
@@ -118,8 +119,7 @@ part "{'入力と写しの車' if B else '答えの車'}" {{
   sketch digits_plan on xz {{
     digits = {" + ".join(arcs)}
   }}
-  digits = cut(digits_plan, depth: 0.6 mm, wrap: band.sides)
-  color digits.floor "#1f2a33"
+  digits = cut(digits_plan, depth: 1 mm, wrap: band.sides)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }}
@@ -896,7 +896,7 @@ part "ダイヤルの爪" {{
     # ダイヤル
     R=28.0; fr0=-45.0; circ=2*math.pi*R; arcs=[]
     for k in range(11):
-        hh=5.6 if k==10 else 7.4; a=fr0-k*b; c=((a+90+180)%360-180)/360*circ
+        hh=7.0 if k==10 else 7.4; a=fr0-k*b; c=((a+90+180)%360-180)/360*circ
         arcs.append(f'move(turn(text("{k}", height: {hh} mm, font: bold, at: [0, {-hh/2} mm], align: center), -90 deg), by: [{c:.3f} mm, 59.6 mm])')
     h=math.degrees(math.asin(1.8/23.3)); rib0=-75+h; rib1=rib0+360-10*b-2*h-0.6; LV.stop=(rib0,rib1)
     sec=[pt(21.6,rib0+(rib1-rib0)*i/16) for i in range(17)]+[pt(25.8,rib1-(rib1-rib0)*i/16) for i in range(17)]
@@ -922,8 +922,7 @@ part "ダイヤル" {{
   bore = cut(bore_plan, depth: 6 mm, up: true)
   screw = hole(face.top, at: [0, 0], d: 3.4 mm)
   sketch digits_plan on xz {{ digits = {" + ".join(arcs)} }}
-  digits = cut(digits_plan, depth: 0.6 mm, wrap: rim.side(outer))
-  color digits.floor "#1f2a33"
+  digits = cut(digits_plan, depth: 1 mm, wrap: rim.side(outer))
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(face.top, at: [0, 0])
 }}""")
