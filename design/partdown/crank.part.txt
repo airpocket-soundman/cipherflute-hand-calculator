@@ -1,0 +1,28 @@
+partdown 3
+part "クランク" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 50)
+  param reach = 45 mm in 35..60 mm "腕の長さ"
+  // 上を向いた位置が休みの位置
+  sketch plan on xy { hub = circle(d: 20 mm)
+    arm = slot(from: [0, 0], to: [reach, 0], width: 13 mm)
+    outline = hub + arm }
+  arm = extrude(plan, 7 mm)
+  // 軸の首が奥まで入る厚い胴。ふたの 1.4 mm をねじの頭が押さえる
+  sketch boss_plan on arm.top { boss = circle(d: 18 mm) }
+  boss = extrude(boss_plan, 6.1 mm)
+  sketch bore_plan on xy(11.7 mm) { bore = (circle(d: 8.3 mm) & rect(30 mm, 7 mm, center: [0, -0.4 mm])) + rect(1.8 mm, 1 mm, center: [0, 2.9 mm]) }
+  bore = cut(bore_plan, depth: 11.7 mm)
+  crank_screw = hole(boss.top, at: [0, 0], d: 3.4 mm)
+  grip_screw = hole(arm.top, at: [reach, 0], d: 4.3 mm)
+  sketch nut_plan on xy(3.4 mm) { nut = move(ngon(6, across: 7.2 mm), by: [reach, 0]) }
+  nut_pocket = cut(nut_plan, depth: 3.4 mm)
+  frame grip_nut = place(origin: [reach, 0, 0.15 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw = place(origin: [0, 0, 13.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame grip_bolt = place(origin: [reach, 0, 30.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame grip = place(origin: [reach, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

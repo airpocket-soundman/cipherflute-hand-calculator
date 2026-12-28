@@ -1,0 +1,23 @@
+partdown 3
+part "空回り歯車" {
+  material "PETG"
+  color "#4fa3a5"
+  made by print(walls: 3, infill: 30)
+  param teeth: count = 20 in 20..40 "歯の数"
+  param neck = 8.3 mm in 0..12 mm "首の長さ"
+  param tooth_turn = 0 deg in -10..10 deg "歯の位相"
+  // 相手の車から値を受け取る歯車
+  sketch plan on xy { teeth_out = turn(gear(teeth, module: 1.75 mm, backlash: 0.2 mm), tooth_turn)
+    bore = circle(d: 14.4 mm)
+    outline = teeth_out - bore }
+  gear = extrude(plan, 5 mm)
+  // 爪の板までの首
+  sketch neck_plan on gear.top { outline = circle(r: 11.5 mm) - circle(d: 14.4 mm) }
+  neck_ring = extrude(neck_plan, neck)
+  // 爪の板がはまる六角
+  sketch hex_plan on neck_ring.top { outline = ngon(6, across: 19 mm) - circle(d: 14.4 mm) }
+  hex = extrude(hex_plan, 3.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

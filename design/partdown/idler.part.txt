@@ -1,0 +1,14 @@
+partdown 3
+part "中継ぎ歯車" {
+  material "PETG"
+  color "#4fa3a5"
+  made by print(walls: 3, infill: 40)
+  param tooth_turn = 0 deg in -20..20 deg "歯の位相"
+  sketch plan on xy { teeth = turn(gear(18, module: 1.75 mm, backlash: 0.2 mm), tooth_turn)
+    bore = circle(d: 8.3 mm)
+    outline = teeth - bore }
+  gear = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

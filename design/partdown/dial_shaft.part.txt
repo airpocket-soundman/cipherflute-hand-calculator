@@ -1,0 +1,21 @@
+partdown 3
+part "ダイヤルの軸" {
+  material "PETG"
+  color "#8d989e"
+  made by print(walls: 5, infill: 100)
+  // z は左向き。つばと2つの段で、軸も歯車も左右にずれない
+  sketch plan on xy(-24.1 mm) { outline = circle(d: 9.0 mm) & rect(30 mm, 5.6 mm) }
+  rod = extrude(plan, 70.7 mm)
+  sketch collar_plan on xy(23.95 mm) { outline = circle(d: 11.4 mm) & rect(30 mm, 5.6 mm) }
+  collar = extrude(collar_plan, 1.4 mm)
+  sketch left_plan on xy(46.6 mm) { outline = circle(d: 7.4 mm) & rect(30 mm, 5.6 mm) }
+  left_neck = extrude(left_plan, 21.2 mm)
+  sketch right_plan on xy(-28 mm) { outline = circle(d: 7.0 mm) & rect(30 mm, 5.6 mm) }
+  right_neck = extrude(right_plan, 3.9 mm)
+  tap = hole(left_neck.top, at: [0, 0], d: 2.7 mm, depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt = place(origin: [0, 0, 69.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -2.8 mm, 10 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

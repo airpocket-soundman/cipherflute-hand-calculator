@@ -1,0 +1,12 @@
+partdown 3
+part "握り" {
+  material "PETG"
+  color "#f4efe4"
+  made by print(walls: 4, infill: 30)
+  // M4ねじを軸にして回る
+  sketch plan on xz { half = polygon([[2.2 mm, 0.4 mm], [6 mm, 0.4 mm], [8 mm, 6 mm], [8.5 mm, 18 mm], [7 mm, 27.6 mm], [4.4 mm, 27.6 mm], [4.4 mm, 23 mm], [2.2 mm, 23 mm]]) }
+  grip = revolve(plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,45 @@
+partdown 3
+part "レバー" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 60)
+  // 倒した位置の形。左の側板のすぐ外で、下の軸を中心に前後へ倒れる
+  sketch plan on yz(-52.6 mm) {
+    hub = circle(r: 10 mm, center: [-68.989 mm, -56.000 mm])
+    arm = stroke([[-68.989 mm, -56.000 mm], [-89.176 mm, -21.175 mm], [-79.500 mm, 13.300 mm], [-56.000 mm, 50.000 mm]], width: 11 mm)
+    eye = circle(r: 8 mm, center: [-89.176 mm, -21.175 mm])
+    // ダイヤルを受ける扇形
+    fan = polygon([[-89.176 mm, -21.175 mm], [-108.361 mm, -29.716 mm], [-115.612 mm, -19.326 mm], [-113.842 mm, -10.193 mm], [-117.872 mm, -5.917 mm], [-104.434 mm, 7.521 mm], [-99.751 mm, 2.577 mm]])
+    grip = circle(r: 6.5 mm, center: [-56.000 mm, 50.000 mm])
+    outline = hub + arm + eye + fan + grip
+  }
+  plate = extrude(plan, 5.6 mm)
+  sketch tongue_plan on yz(-50 mm) {
+    // 軸が休みの位置のときだけ、止めの円板の切り欠きに入る舌
+    tongue = polygon([[-64.800 mm, 2.100 mm], [-67.000 mm, 2.600 mm], [-83.500 mm, 2.600 mm], [-83.500 mm, -2.600 mm], [-67.000 mm, -2.600 mm], [-64.800 mm, -2.100 mm]])
+  }
+  tongue = extrude(tongue_plan, 3 mm)
+  // 側板のくぼみに、とがり先のねじを押し当てる、しなる腕
+  sketch click_plan on yz(-49.8 mm) { click = stroke([[-61.745 mm, -54.059 mm], [-37.469 mm, -31.374 mm]], width: 8 mm) + circle(r: 4.6 mm, center: [-37.469 mm, -31.374 mm]) }
+  click = extrude(click_plan, 2.8 mm)
+  click_screw = hole(plate.right, at: [-37.469 mm, -31.374 mm], d: 2.7 mm)
+  dial_bore = hole(plate.right, at: [-89.176 mm, -21.175 mm], d: 7.7 mm)
+  // レバーの軸の首が入る穴。ふたをねじの頭が押さえる
+  sketch pivot_plan on plate.right { bore = move(circle(d: 8.3 mm) & rect(7 mm, 30 mm, center: [0.4 mm, 0]), by: [-68.989 mm, -56.000 mm]) }
+  pivot_bore = cut(pivot_plan, depth: 4.2 mm)
+  pivot_screw = hole(plate.left, at: [68.989 mm, -56.000 mm], d: 3.4 mm)
+  // 指で持つ棒、ばねの柱、ダイヤルの回りすぎ止め、いまの数字をはさむ印
+  sketch knob_plan on yz(-74 mm) { knob = circle(r: 6.5 mm, center: [-56.000 mm, 50.000 mm]) }
+  knob = extrude(knob_plan, 22 mm)
+  sketch spring_post_plan on yz(-62 mm) { post = circle(d: 3.5 mm, center: [-106.509 mm, -24.231 mm]) + circle(d: 3.6 mm, center: [-111.682 mm, -15.145 mm]) }
+  posts = extrude(spring_post_plan, 10 mm)
+  sketch mark_plan on yz(-65.6 mm) { marks = circle(d: 3 mm, center: [-114.815 mm, -4.841 mm]) + circle(d: 3 mm, center: [-105.510 mm, 4.464 mm]) }
+  marks = extrude(mark_plan, 14 mm)
+  frame pivot = place(origin: [0, -68.989 mm, -56.0 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame dial = place(origin: [0, -89.1762 mm, -21.1750 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame pivot_bolt = place(origin: [-52.6 mm, -68.989 mm, -56.0 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame click_tip = place(origin: [-54.65 mm, -37.469 mm, -31.374 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame click_nut = place(origin: [-49.85 mm, -37.469 mm, -31.374 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.right, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

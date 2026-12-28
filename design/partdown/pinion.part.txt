@@ -1,0 +1,19 @@
+partdown 3
+part "ダイヤルの歯車" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 60)
+  param tooth_turn = -2.000 deg in -20..20 deg "歯の位相"
+  // 入力の車の44歯にかむ33歯。歯先を少し落とし、歯の山どうしが当たりにくくする
+  sketch gear_plan on xy(21 mm) { teeth = turn(gear(33, module: 1.1 mm, backlash: 0.25 mm), tooth_turn) & circle(r: 18.95 mm)
+    bore = circle(d: 9.2 mm) & rect(30 mm, 5.75 mm)
+    outline = teeth - bore }
+  gear = extrude(gear_plan, 2.8 mm)
+  sketch hub_plan on xy(2.15 mm) { ring = circle(r: 7 mm)
+    bore = circle(d: 9.2 mm) & rect(30 mm, 5.75 mm)
+    outline = ring - bore }
+  hub = extrude(hub_plan, 18.85 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(gear.top, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

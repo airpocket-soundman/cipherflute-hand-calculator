@@ -1,0 +1,25 @@
+partdown 3
+part "指" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 100)
+  // 原点は軸の中心。形は指が引っ込んだときの位置
+  sketch body_plan on xy { body = rect(10 mm, 8 mm, center: [16 mm, 0], corner: 0.6 mm) }
+  body = extrude(body_plan, 3 mm)
+  // 車のピンを押す指先 (先端の半径 20.9)
+  sketch tip_plan on body.bottom { tip = rect(9.8 mm, 1.8 mm, center: [16 mm, 0], corner: 0.4 mm) }
+  tip = extrude(tip_plan, 4.7 mm)
+  // 端だけ細くして、出っ張りの太い根もとをよける
+  sketch end_plan on xy(-4.7 mm) { end = rect(9.8 mm, 0.8 mm, center: [16 mm, 0]) }
+  tip_end = extrude(end_plan, 0.8 mm, down: true)
+  // 円板の中に隠れる根もとは、指先の2.5倍の幅にする
+  sketch root_plan on body.bottom { root = rect(9.8 mm, 5 mm, center: [16 mm, 0], corner: 0.4 mm) }
+  root = extrude(root_plan, 1.9 mm)
+  // カム溝をなぞる丸い突起。指と一体で、根もとほど太い
+  sketch post_plan on place(origin: [17 mm, 0, 0], z: [0, -1, 0], x: [1, 0, 0]) {
+    post = polygon([[0, 1 mm], [3.5 mm, 1 mm], [3.5 mm, 3 mm], [2 mm, 4.5 mm], [2 mm, 6.2 mm], [0, 6.2 mm]]) }
+  post = revolve(post_plan, axis: y)
+  frame print_bed = place(origin: [21 mm, 0, 1.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

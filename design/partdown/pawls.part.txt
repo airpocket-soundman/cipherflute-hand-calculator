@@ -1,0 +1,20 @@
+partdown 3
+part "爪の板" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 100)
+  param side: count = 1 in -1..1 "向き (1 右, -1 左)"
+  let unit = 360 deg / 22
+  // 2本のしなる爪が、輪の内側の歯を1方向にだけ押す
+  sketch plan on xy {
+    hub = circle(r: 13.2 mm)
+    arm_1 = stroke([[19.639 mm, side * 1.787 mm], [17.913 mm, side * 4.755 mm], [15.781 mm, side * 7.203 mm], [13.366 mm, side * 9.083 mm], [10.795 mm, side * 10.376 mm], [8.194 mm, side * 11.087 mm], [5.681 mm, side * 11.247 mm]], width: 1.1 mm)
+    arm_2 = stroke([[-19.639 mm, side * -1.787 mm], [-17.913 mm, side * -4.755 mm], [-15.781 mm, side * -7.203 mm], [-13.366 mm, side * -9.083 mm], [-10.795 mm, side * -10.376 mm], [-8.194 mm, side * -11.087 mm], [-5.681 mm, side * -11.247 mm]], width: 1.1 mm)
+    bore = ngon(6, across: 19.3 mm)
+    outline = hub + arm_1 + arm_2 - bore
+  }
+  plate = extrude(plan, 3.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

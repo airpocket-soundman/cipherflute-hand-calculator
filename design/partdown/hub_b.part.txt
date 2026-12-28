@@ -1,0 +1,19 @@
+partdown 3
+part "入力の車の軸受け" {
+  material "PETG"
+  color "#e8b64c"
+  made by print(walls: 3, infill: 40)
+  param side: count = 1 in -1..1 "向き (1 右, -1 左)"
+  let unit = 360 deg / 22
+  // 輪の内側の歯形にはまる板
+  sketch plan on xy { rim = polygon(plot(t, from: 0, to: 43, count: 44, at: [([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.15 mm) * cos(side * (floor((t + 1) / 2)) * unit), ([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.15 mm) * sin(side * (floor((t + 1) / 2)) * unit)]))
+    bore = circle(d: 9.3 mm)
+    outline = rim - bore }
+  plate = extrude(plan, 3 mm)
+  // 空回り歯車が載る筒
+  sketch tube_plan on plate.top { outline = circle(d: 14 mm) - circle(d: 9.3 mm) }
+  tube = extrude(tube_plan, 23.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "クランクを真上で止めるばね" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 100)
+  // 左の側板の外側に2本のボルトで付く。寝かせて印刷する
+  sketch plan on yz(-53.5 mm) {
+    top = rect(26.7 mm, 7 mm, center: [-17.35 mm, 27.5 mm])
+    side = rect(10 mm, 25 mm, center: [-19 mm, 18.5 mm])
+    leaf = rect(2.4 mm, 26.981 mm, center: [-29.6 mm, 11.009 mm])
+    outline = top + side + leaf }
+  body = extrude(plan, 7 mm)
+  sketch pad_plan on yz(-46.5 mm) { pads = rect(16 mm, 7 mm, center: [-12 mm, 27.5 mm]) + rect(10 mm, 8 mm, center: [-19 mm, 10 mm]) }
+  pads = extrude(pad_plan, 0.5 mm)
+  // くぼみに落ちる丸い山
+  sketch nose_plan on yz(-53.5 mm) { nose = circle(r: 2 mm, center: [-32.292 mm, -2.481 mm]) + polygon([[-29.6 mm, 2.019 mm], [-32.892 mm, -0.581 mm], [-32.892 mm, -4.381 mm], [-29.6 mm, -4.481 mm], [-28.5 mm, -4.481 mm], [-28.5 mm, -1.481 mm]]) }
+  nose = extrude(nose_plan, 2.8 mm)
+  mounts = hole(body.left, at: [[10 mm, 27.5 mm], [19 mm, 9.5 mm]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 0.7 mm)
+  // 強さを決めるボルトの穴。板ばねの根もとを横から押す
+  adjust = hole(place(origin: [-50 mm, -14 mm, 15.5 mm], z: [0, 1, 0], x: [1, 0, 0]), at: [0, 0], d: 2.7 mm, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame mount_a = place(origin: [-52.8 mm, -10 mm, 27.5 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame mount_b = place(origin: [-52.8 mm, -19 mm, 9.5 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame adjust_bolt = place(origin: [-50 mm, -8.3 mm, 15.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame adjust_nut = place(origin: [-50 mm, -13.95 mm, 15.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.left, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

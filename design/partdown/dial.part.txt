@@ -1,0 +1,27 @@
+partdown 3
+part "ダイヤル" {
+  material "PETG"
+  color "#f4efe4"
+  made by print(walls: 3, infill: 25)
+  // z は左向き。0から10までの数字が1つずつ、21.8度おきに並ぶ
+  sketch face_plan on xy(66.4 mm) { teeth = circle(r: 29.6 mm) - spin(circle(d: 2.6 mm, center: [30.2 mm, 0]), count: 33) }
+  face = extrude(face_plan, 3 mm)
+  sketch rim_plan on xy(53.6 mm) { outer = circle(r: 28.0 mm)
+    inner = circle(r: 25.4 mm)
+    outline = outer - inner }
+  rim = extrude(rim_plan, 13 mm)
+  // 0 と 10 で止まる、内側の壁
+  sketch rib_plan on xy(55 mm) { rib = polygon([[7.186 mm, -20.370 mm], [10.042 mm, -19.124 mm], [12.689 mm, -17.480 mm], [15.072 mm, -15.473 mm], [17.141 mm, -13.143 mm], [18.854 mm, -10.540 mm], [20.174 mm, -7.718 mm], [21.075 mm, -4.735 mm], [21.537 mm, -1.654 mm], [21.550 mm, 1.462 mm], [21.116 mm, 4.548 mm], [20.242 mm, 7.538 mm], [18.947 mm, 10.372 mm], [17.257 mm, 12.990 mm], [15.209 mm, 15.338 mm], [12.844 mm, 17.367 mm], [10.211 mm, 19.034 mm], [12.197 mm, 22.735 mm], [15.341 mm, 20.744 mm], [18.166 mm, 18.321 mm], [20.613 mm, 15.516 mm], [22.631 mm, 12.389 mm], [24.178 mm, 9.004 mm], [25.222 mm, 5.432 mm], [25.741 mm, 1.746 mm], [25.724 mm, -1.975 mm], [25.172 mm, -5.656 mm], [24.097 mm, -9.219 mm], [22.520 mm, -12.590 mm], [20.474 mm, -15.699 mm], [18.002 mm, -18.481 mm], [15.156 mm, -20.879 mm], [11.994 mm, -22.843 mm], [8.583 mm, -24.331 mm]]) }
+  rib = extrude(rib_plan, 12 mm)
+  sketch hub_plan on xy(62.6 mm) { hub = circle(r: 7 mm) }
+  hub = extrude(hub_plan, 4 mm)
+  sketch bore_plan on xy(68 mm) { bore = circle(d: 7.55 mm) & rect(30 mm, 5.75 mm) }
+  bore = cut(bore_plan, depth: 6.0 mm)
+  screw = hole(face.top, at: [0, 0], d: 3.4 mm)
+  sketch digits_plan on xz { digits = move(turn(text("0", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [21.991 mm, 59.6 mm]) + move(turn(text("1", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [11.329 mm, 59.6 mm]) + move(turn(text("2", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [0.666 mm, 59.6 mm]) + move(turn(text("3", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-9.996 mm, 59.6 mm]) + move(turn(text("4", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-20.658 mm, 59.6 mm]) + move(turn(text("5", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-31.321 mm, 59.6 mm]) + move(turn(text("6", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-41.983 mm, 59.6 mm]) + move(turn(text("7", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-52.645 mm, 59.6 mm]) + move(turn(text("8", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-63.308 mm, 59.6 mm]) + move(turn(text("9", height: 7.4 mm, font: bold, at: [0, -3.7 mm], align: center), -90 deg), by: [-73.970 mm, 59.6 mm]) + move(turn(text("10", height: 5.6 mm, font: bold, at: [0, -2.8 mm], align: center), -90 deg), by: [-84.633 mm, 59.6 mm]) }
+  digits = cut(digits_plan, depth: 0.6 mm, wrap: rim.side(outer))
+  color digits.floor "#1f2a33"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(face.top, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

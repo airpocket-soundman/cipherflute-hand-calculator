@@ -1,0 +1,37 @@
+partdown 3
+part "歯車のカバー" {
+  material "PETG"
+  color "#cfd8d6"
+  made by print(walls: 3, infill: 20)
+  // 原点は内側の面。歯車を覆う殻
+  sketch shell_plan on yz {
+    outer = circle(r: 41 mm) + circle(r: 41 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 82 mm, center: [-26.25 mm, 0])
+    inner = circle(r: 39 mm) + circle(r: 39 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 78 mm, center: [-26.25 mm, 0])
+    lower = rect(200 mm, 60 mm, center: [-26 mm, -46 mm])
+    outline = outer - inner - lower
+  }
+  shell_wall = extrude(shell_plan, 13.4 mm)
+  // 数字のカバーを支える内側の壁
+  sketch end_plan on yz {
+    outer = circle(r: 41 mm) + circle(r: 41 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 82 mm, center: [-26.25 mm, 0])
+    inner = circle(r: 28.4 mm) + circle(r: 28.4 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 56.8 mm, center: [-26.25 mm, 0])
+    lower = rect(200 mm, 60 mm, center: [-26 mm, -36 mm])
+    outline = outer - inner - lower
+  }
+  end_wall = extrude(end_plan, 1.6 mm)
+  // 側板からのねじが通る柱
+  sketch post_plan on yz { post = rect(10 mm, 5.8 mm, center: [-26.25 mm, 34.3 mm]) }
+  post = extrude(post_plan, 13.4 mm)
+  sketch bridge_plan on yz { post = rect(10 mm, 7 mm, center: [-26.25 mm, 36.5 mm]) }
+  post_top = extrude(bridge_plan, 11.2 mm)
+  // 印刷のとき、切り欠きの上に橋を渡す薄い板
+  sketch tie_plan on yz(1.6 mm) { tie = rect(14 mm, 6.8 mm, center: [-26.25 mm, 36.4 mm]) }
+  // 数字のカバーの耳がはまる切り欠き
+  sketch lug_plan on yz(1.6 mm) { lug = rect(10.6 mm, 13 mm, center: [-26.25 mm, 33.3 mm]) }
+  lug_gap = cut(lug_plan, depth: 1.6 mm)
+  tie = extrude(tie_plan, 1.2 mm)
+  screw_way = hole(post.right, at: [-26.25 mm, 34.5 mm], d: 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(end_wall.left, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

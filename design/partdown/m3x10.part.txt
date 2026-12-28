@@ -1,0 +1,14 @@
+partdown 3
+part "M3ねじ 10 mm" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  designation "M3 × 10 mm 六角穴付きボルト (ISO 4762)"
+  // z は頭の向き。原点は頭の座
+  sketch plan on xy { outline = circle(d: 3 mm) }
+  shank = extrude(plan, 10 mm, down: true)
+  sketch head_plan on xy { outline = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

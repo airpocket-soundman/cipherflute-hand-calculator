@@ -1,0 +1,14 @@
+partdown 3
+part "M4ねじ 30 mm" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  designation "M4 × 30 mm 六角穴付きボルト (ISO 4762)"
+  // z は頭の向き。原点は頭の座
+  sketch plan on xy { outline = circle(d: 4 mm) }
+  shank = extrude(plan, 30 mm, down: true)
+  sketch head_plan on xy { outline = circle(d: 7 mm) }
+  head = extrude(head_plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "レバーの軸" {
+  material "PETG"
+  color "#8d989e"
+  made by print(walls: 5, infill: 100)
+  // 左右の腕を同じだけ倒す。寝かせて印刷する
+  sketch plan on xy(-45 mm) { outline = circle(d: 9.0 mm) & rect(30 mm, 7.6 mm) }
+  rod = extrude(plan, 90 mm)
+  sketch neck_plan on xy(-51.1 mm) { outline = circle(d: 8.1 mm) & rect(30 mm, 6.8 mm, center: [0, -0.4 mm]) }
+  neck = extrude(neck_plan, 6.1 mm)
+  tap = hole(neck.bottom, at: [0, 0], d: 2.7 mm, depth: 12 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -3.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

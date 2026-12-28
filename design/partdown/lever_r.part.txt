@@ -1,0 +1,25 @@
+partdown 3
+part "レバーの右の腕" {
+  material "PETG"
+  color "#d1533a"
+  made by print(walls: 4, infill: 50)
+  // ダイヤルの軸の右の端を支える
+  sketch plan on yz(24.2 mm) {
+    hub = circle(r: 9 mm, center: [-68.989 mm, -56.000 mm])
+    arm = stroke([[-68.989 mm, -56.000 mm], [-89.176 mm, -21.175 mm]], width: 10 mm)
+    eye = circle(r: 7 mm, center: [-89.176 mm, -21.175 mm])
+    outline = hub + arm + eye }
+  plate = extrude(plan, 3.2 mm)
+  sketch hub_plan on plate.right { hub = circle(r: 9 mm, center: [-68.989 mm, -56.000 mm]) }
+  hub = extrude(hub_plan, 9 mm)
+  sketch bore_plan on plate.left { bore = move(circle(d: 9.2 mm) & rect(7.8 mm, 30 mm), by: [68.989 mm, -56.000 mm]) }
+  bore = cut(bore_plan)
+  dial_bore = hole(plate.left, at: [89.176 mm, -21.175 mm], d: 7.3 mm)
+  // 軸の平らな面を押さえるねじ
+  grub = hole(place(origin: [32 mm, -77.989 mm, -56.0 mm], z: [0, -1, 0], x: [1, 0, 0]), at: [0, 0], d: 2.7 mm, depth: 7 mm)
+  frame grub_seat = place(origin: [32 mm, -82.84 mm, -56.0 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame grub_nut = place(origin: [32 mm, -78.04 mm, -56.0 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame pivot = place(origin: [0, -68.989 mm, -56.0 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.left, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

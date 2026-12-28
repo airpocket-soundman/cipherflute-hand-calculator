@@ -1,0 +1,55 @@
+partdown 3
+part "左の側板" {
+  material "PETG"
+  color "#e6ddca"
+  made by print(walls: 4, infill: 30)
+  // 2本の軸を支える板
+  sketch plan on yz {
+    a = circle(r: 41 mm)
+    b = circle(r: 41 mm, center: [-52.5 mm, 0])
+    bridge = rect(52.5 mm, 82 mm, center: [-26.25 mm, 0])
+    // クランクの握りが机に当たらないよう、台より 25 mm 下まで伸ばした脚
+    foot = rect(149 mm, 45 mm, center: [-33.5 mm, -47.5 mm], corner: 2 mm)
+    arch = rect(70 mm, 30 mm, center: [-18.1 mm, -69 mm], corner: 8 mm)
+    outline = a + b + bridge + foot - arch
+  }
+  plate = extrude(plan, 5 mm)
+  // 軸の端を受ける、底のある穴
+  bores = hole(plate.left, at: [[0, 0], [52.5 mm, 0]], d: 9.3 mm, depth: 4.1 mm)
+  // 数字のカバーと歯車のカバーをまとめて留める皿ねじの穴
+  roof_screw = hole(plate.right, at: [-26.25 mm, 34.5 mm], d: 3.4 mm, countersink_d: 6.4 mm)
+  // カバーの内側にはまる段
+  sketch lip_plan on plate.left {
+    a = circle(r: 38.6 mm)
+    b = circle(r: 38.6 mm, center: [52.5 mm, 0])
+    bridge = rect(52.5 mm, 77.2 mm, center: [26.25 mm, 0])
+    inner = circle(r: 37.4 mm) + circle(r: 37.4 mm, center: [52.5 mm, 0]) + rect(52.5 mm, 74.8 mm, center: [26.25 mm, 0])
+    lower = rect(200 mm, 60 mm, center: [26 mm, -36 mm])
+    outline = a + b + bridge - inner - lower
+  }
+  cover_lip = extrude(lip_plan, 2 mm)
+  base_screws = hole(plate.right, at: [[26 mm, -41.3 mm], [-26.25 mm, -41.3 mm], [-66 mm, -41.3 mm]], d: 3.4 mm)
+  // 入力の軸とレバーの軸は、細い首だけが外へ抜ける
+  neck_holes = hole(plate.right, at: [[-52.5 mm, 0], [-68.989 mm, -56 mm]], d: 8.4 mm)
+  pivot_seat = hole(plate.left, at: [[68.989 mm, -56 mm]], d: 9.3 mm, depth: 4.1 mm)
+  // ダイヤルの軸が前後に動く切り欠き
+  sketch dial_slot_plan on yz { way = slot(from: [-89.176 mm, -21.175 mm], to: [-100.5 mm, -28.6 mm], width: 11.6 mm) }
+  dial_slot = cut(dial_slot_plan)
+  // レバーが倒した位置と戻した位置で止まるくぼみ
+  clicks = hole(plate.right, at: [[-37.469 mm, -31.374 mm], [-44.363 mm, -24.480 mm]], d: 2.6 mm, depth: 2 mm, countersink_d: 5.8 mm)
+  // クランクを真上で止めるばねを付ける穴。内側にナットのくぼみ
+  snap_holes = hole(plate.right, at: [[-10 mm, 27.5 mm], [-19 mm, 9.5 mm]], d: 3.4 mm)
+  sketch snap_nuts on plate.left { nuts = repeat(ngon(6, across: 5.7 mm), at: [[10 mm, 27.5 mm], [19 mm, 9.5 mm]]) }
+  snap_pockets = cut(snap_nuts, depth: 2.6 mm)
+  // 戻したレバーが当たるねじ
+  stop_hole = hole(plate.right, at: [-95.8 mm, -40.2 mm], d: 2.7 mm)
+  frame stop = axis(stop_hole, at: plate.right)
+  frame snap_nut_a = place(origin: [0.1 mm, -10 mm, 27.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame snap_nut_b = place(origin: [0.1 mm, -19 mm, 9.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axis_a = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame axis_b = place(origin: [0, -52.5 mm, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame screw_seats = axis(base_screws, at: plate.right)
+  frame roof = place(origin: [5 mm, -26.25 mm, 34.5 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.right, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

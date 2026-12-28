@@ -1,0 +1,22 @@
+partdown 3
+part "答えの車の歯車" {
+  material "PETG"
+  color "#2f7f86"
+  made by print(walls: 3, infill: 30)
+  param teeth: count = 30 in 20..40 "歯の数"
+  param tooth_turn = 0 deg in -10..10 deg "歯の位相"
+  // 答えの車から入力の車へ値を写す歯車
+  sketch plan on xy { teeth_out = turn(gear(teeth, module: 1.75 mm, backlash: 0.2 mm), tooth_turn)
+    bore = circle(d: 9.3 mm)
+    outline = teeth_out - bore }
+  gear = extrude(plan, 5 mm)
+  // 空回り歯車が載る筒
+  sketch tube_plan on gear.top { outline = circle(d: 14 mm) - circle(d: 9.3 mm) }
+  tube = extrude(tube_plan, 18.4 mm)
+  // 底板にはまる六角
+  sketch hex_plan on tube.top { outline = ngon(6, across: 12 mm) - circle(d: 9.3 mm) }
+  hex = extrude(hex_plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

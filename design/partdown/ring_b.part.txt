@@ -1,0 +1,76 @@
+partdown 3
+part "入力と写しの車" {
+  material "PETG"
+  color "#e8b64c"
+  made by print(walls: 5, infill: 60)
+
+  param side: count = 1 in -1..1 "向き (1 右, -1 左)"
+  let unit = 360 deg / 22
+  param tooth_turn = 0 deg in -10..10 deg "歯の位相"
+  let notch = formula(is: polygon([[22.6 mm, -2.75 mm], [23.4 mm, -2.75 mm], [25.5 mm, -0.73 mm], [25.5 mm, 0.73 mm], [23.4 mm, 2.75 mm], [22.6 mm, 2.75 mm]]))
+
+  // 相手の車へ値を写す歯車
+  sketch gear_plan on xy {
+    teeth = turn(gear(40, module: 1.75 mm, backlash: 0.2 mm), tooth_turn)
+    bore = polygon(plot(t, from: 0, to: 43, count: 44, at: [([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * cos(side * (floor((t + 1) / 2)) * unit), ([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * sin(side * (floor((t + 1) / 2)) * unit)]))
+    outline = teeth - bore
+  }
+  transfer_gear = extrude(gear_plan, 5 mm)
+
+  // 22目の止めが入る歯
+  sketch detent_plan on xy(5 mm) {
+    disc = circle(d: 46.8 mm)
+    teeth = spin(turn(notch(), unit / 2), count: 22)
+    bore = polygon(plot(t, from: 0, to: 43, count: 44, at: [([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * cos(side * (floor((t + 1) / 2)) * unit), ([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * sin(side * (floor((t + 1) / 2)) * unit)]))
+    outline = disc + teeth - bore
+  }
+  detent_ring = extrude(detent_plan, 6.0 mm)
+
+  // 入力ローラーがかむ歯。答えの車では指で回す滑り止めになる
+  sketch grip_plan on detent_ring.top {
+    teeth = turn(gear(44, module: 1.1 mm, backlash: 0.25 mm), 180 deg / 44)
+    bore = polygon(plot(t, from: 0, to: 43, count: 44, at: [([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * cos(side * (floor((t + 1) / 2)) * unit), ([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * sin(side * (floor((t + 1) / 2)) * unit)]))
+    outline = teeth - bore
+  }
+  grip_ring = extrude(grip_plan, 3 mm)
+
+  // 数字の帯
+  sketch band_plan on grip_ring.top {
+    disc = circle(d: 51 mm)
+    bore = polygon(plot(t, from: 0, to: 43, count: 44, at: [([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * cos(side * (floor((t + 1) / 2)) * unit), ([21.3 mm, 19.6 mm][t - 2 * floor(t / 2)] - 0.0 mm) * sin(side * (floor((t + 1) / 2)) * unit)]))
+    outline = disc - bore
+  }
+  band = extrude(band_plan, 7 mm)
+
+  // 指が運ぶ2つの出っ張り。車と一体で、外の輪にもつながるので折れにくい
+  sketch rim_plan on band.top {
+    ring = circle(r: 25.5 mm) - circle(r: 24.3 mm)
+    round_a = circle(d: 2.7 mm, center: [22.7 mm, 0]) + polygon([[22.7 mm, -1.35 mm], [24.15 mm, -1.35 mm], [24.9 mm, -2.85 mm], [24.9 mm, 2.85 mm], [24.15 mm, 1.35 mm], [22.7 mm, 1.35 mm]])
+    round_b = circle(d: 2.7 mm, center: [-22.7 mm, 0]) + polygon([[-22.7 mm, -1.35 mm], [-24.15 mm, -1.35 mm], [-24.9 mm, -2.85 mm], [-24.9 mm, 2.85 mm], [-24.15 mm, 1.35 mm], [-22.7 mm, 1.35 mm]])
+    outline = ring + round_a + round_b
+  }
+  rim = extrude(rim_plan, 3.8 mm)
+  // 指が届かない根もとだけ、すそを広げる
+  sketch flare_plan on band.top {
+    foot_a = circle(r: 2.1 mm, center: [23 mm, 0]) + rect(1.6 mm, 5.5 mm, center: [24.2 mm, 0])
+    foot_b = circle(r: 2.1 mm, center: [-23 mm, 0]) + rect(1.6 mm, 5.5 mm, center: [-24.2 mm, 0])
+    outline = (foot_a + foot_b) & circle(r: 25.4 mm)
+  }
+  flare = extrude(flare_plan, 0.5 mm)
+  sketch collar_plan on xy(21.00 mm) {
+    foot_a = circle(r: 1.75 mm, center: [22.85 mm, 0]) + polygon([[22.85 mm, -1.75 mm], [24.3 mm, -1.75 mm], [24.9 mm, -2.9 mm], [24.9 mm, 2.9 mm], [24.3 mm, 1.75 mm], [22.85 mm, 1.75 mm]])
+    foot_b = circle(r: 1.75 mm, center: [-22.85 mm, 0]) + polygon([[-22.85 mm, -1.75 mm], [-24.3 mm, -1.75 mm], [-24.9 mm, -2.9 mm], [-24.9 mm, 2.9 mm], [-24.3 mm, 1.75 mm], [-22.85 mm, 1.75 mm]])
+    outline = (foot_a + foot_b) & circle(r: 25.4 mm)
+  }
+  collar = extrude(collar_plan, 1.1 mm)
+
+  // 0から10を2周ぶん彫る
+  sketch digits_plan on xz {
+    digits = move(turn(text("0", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[40.055 mm, 0 mm, 40.055 mm][side + 1], 17.50 mm]) + move(turn(text("1", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[32.773 mm, 0 mm, 47.338 mm][side + 1], 17.50 mm]) + move(turn(text("2", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[25.490 mm, 0 mm, 54.621 mm][side + 1], 17.50 mm]) + move(turn(text("3", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[18.207 mm, 0 mm, 61.904 mm][side + 1], 17.50 mm]) + move(turn(text("4", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[10.924 mm, 0 mm, 69.186 mm][side + 1], 17.50 mm]) + move(turn(text("5", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[3.641 mm, 0 mm, 76.469 mm][side + 1], 17.50 mm]) + move(turn(text("6", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-3.641 mm, 0 mm, -76.469 mm][side + 1], 17.50 mm]) + move(turn(text("7", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-10.924 mm, 0 mm, -69.186 mm][side + 1], 17.50 mm]) + move(turn(text("8", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-18.207 mm, 0 mm, -61.904 mm][side + 1], 17.50 mm]) + move(turn(text("9", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-25.490 mm, 0 mm, -54.621 mm][side + 1], 17.50 mm]) + move(turn(text("10", height: 3.9 mm, font: bold, at: [0, -1.95 mm], align: center), side * -90 deg), by: [[-32.773 mm, 0 mm, -47.338 mm][side + 1], 17.50 mm]) + move(turn(text("0", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-40.055 mm, 0 mm, -40.055 mm][side + 1], 17.50 mm]) + move(turn(text("1", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-47.338 mm, 0 mm, -32.773 mm][side + 1], 17.50 mm]) + move(turn(text("2", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-54.621 mm, 0 mm, -25.490 mm][side + 1], 17.50 mm]) + move(turn(text("3", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-61.904 mm, 0 mm, -18.207 mm][side + 1], 17.50 mm]) + move(turn(text("4", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-69.186 mm, 0 mm, -10.924 mm][side + 1], 17.50 mm]) + move(turn(text("5", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[-76.469 mm, 0 mm, -3.641 mm][side + 1], 17.50 mm]) + move(turn(text("6", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[76.469 mm, 0 mm, 3.641 mm][side + 1], 17.50 mm]) + move(turn(text("7", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[69.186 mm, 0 mm, 10.924 mm][side + 1], 17.50 mm]) + move(turn(text("8", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[61.904 mm, 0 mm, 18.207 mm][side + 1], 17.50 mm]) + move(turn(text("9", height: 4.8 mm, font: bold, at: [0, -2.4 mm], align: center), side * -90 deg), by: [[54.621 mm, 0 mm, 25.490 mm][side + 1], 17.50 mm]) + move(turn(text("10", height: 3.9 mm, font: bold, at: [0, -1.95 mm], align: center), side * -90 deg), by: [[47.338 mm, 0 mm, 32.773 mm][side + 1], 17.50 mm])
+  }
+  digits = cut(digits_plan, depth: 0.6 mm, wrap: band.sides)
+  color digits.floor "#1f2a33"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

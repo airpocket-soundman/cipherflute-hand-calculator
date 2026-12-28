@@ -1,0 +1,21 @@
+partdown 3
+part "指の円板" {
+  material "PETG"
+  color "#5b6b73"
+  made by print(walls: 3, infill: 40)
+  // 軸と一緒に回り、指を外へ出し入れする溝を持つ
+  sketch plan on xy { disc = circle(d: 50 mm)
+    bore = circle(d: 9.2 mm) & rect(30 mm, 7.8 mm)
+    outline = disc - bore }
+  disc = extrude(plan, 5 mm)
+  // 指の台が滑る溝
+  sketch slot_plan on disc.top { track = rect(20 mm, 8.3 mm, center: [18.8 mm, 0]) }
+  slide = cut(slot_plan, depth: 3.4 mm)
+  // 指先が裏へ抜ける窓
+  sketch window_plan on disc.top { gap = rect(18 mm, 5.6 mm, center: [19.3 mm, 0]) }
+  window = cut(window_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 1.8 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

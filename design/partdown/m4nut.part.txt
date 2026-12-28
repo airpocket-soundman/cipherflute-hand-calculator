@@ -1,0 +1,12 @@
+partdown 3
+part "M4ナット" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  designation "M4 六角ナット (ISO 4032)"
+  // 原点は下の面の中心。x は平らな面の向き
+  sketch plan on xy { outline = turn(ngon(6, across: 7 mm), 0 deg) - circle(d: 4.0 mm) }
+  nut = extrude(plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

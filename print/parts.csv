@@ -1,0 +1,48 @@
+﻿ファイル名,部品,個数,使う場所,材料,外周の数,中の詰まり (%),大きさ mm (印刷の向き)
+base,台,1,base,PETG,4,25,122.5 × 82.0 × 10.0
+web,中央の板,1,web,PETG,4,30,103.0 × 66.5 × 8.0
+wall_r,右の側板,1,wall_r,PETG,4,30,149.0 × 111.0 × 7.0
+wall_l,左の側板,1,wall_l,PETG,4,30,149.0 × 111.0 × 7.0
+hump_r,歯車のカバー,1,hump_r,PETG,3,20,134.5 × 57.0 × 13.4
+hump_l,歯車のカバー,1,hump_l,PETG,3,20,134.5 × 57.0 × 13.4
+deck,数字のカバー,1,deck,PETG,3,20,112.1 × 41.0 × 58.2
+side_cover,同期歯車のカバー,1,side_cover,PETG,3,25,92.5 × 65.5 × 9.0
+stop_pawl,逆回り止めの爪,1,stop_pawl,PETG,4,100,19.6 × 16.3 × 7.8
+spring,止めばね,4,spring_ar spring_al spring_br spring_bl,PETG,4,100,41.7 × 17.0 × 2.8
+shaft_a,答えの車の軸,1,shaft_a,PETG,5,100,112.0 × 9.0 × 7.6
+shaft_b,入力の車の軸,1,shaft_b,PETG,5,100,103.0 × 9.0 × 7.6
+timing_a,同期歯車,1,timing_a,PETG,3,40,35.0 × 34.6 × 5.0
+timing_b,同期歯車,1,timing_b,PETG,3,40,35.0 × 34.9 × 5.0
+idler,中継ぎ歯車,1,idler,PETG,3,40,35.0 × 34.8 × 5.0
+crank,クランク,1,crank,PETG,4,50,61.5 × 20.0 × 13.1
+grip,握り,1,grip,PETG,4,30,17.0 × 17.0 × 27.2
+finger_disc,指の円板,4,disc_ar disc_al disc_br disc_bl,PETG,3,40,50.0 × 49.8 × 5.0
+finger,指,4,finger_ar finger_al finger_br finger_bl,PETG,4,100,11.7 × 8.0 × 10.0
+ring_a_r,答えの車,1,ring_a_r,PETG,5,60,51.0 × 51.0 × 17.0
+plate_a_r,答えの車の底板,1,plate_a_r,PETG,3,40,42.3 × 41.9 × 3.0
+gear_a_r,答えの車の歯車,1,gear_a_r,PETG,3,30,73.5 × 73.5 × 26.6
+ring_b_r,入力と写しの車,1,ring_b_r,PETG,5,60,73.5 × 73.5 × 24.8
+hub_b_r,入力の車の軸受け,1,hub_b_r,PETG,3,40,42.3 × 41.9 × 26.4
+loose_a,空回り歯車,2,loose_a_r loose_a_l,PETG,3,30,38.2 × 38.2 × 17.0
+pawls_r,爪の板,2,pawls_a_r pawls_b_r,PETG,4,100,40.2 × 26.4 × 3.5
+loose_b_r,空回り歯車,1,loose_b_r,PETG,3,30,38.2 × 38.2 × 9.9
+ring_a_l,答えの車,1,ring_a_l,PETG,5,60,51.0 × 51.0 × 17.0
+plate_a_l,答えの車の底板,1,plate_a_l,PETG,3,40,42.3 × 41.9 × 3.0
+gear_a_l,答えの車の歯車,1,gear_a_l,PETG,3,30,56.0 × 55.8 × 26.6
+ring_b_l,入力と写しの車,1,ring_b_l,PETG,5,60,73.5 × 73.5 × 24.8
+hub_b_l,入力の車の軸受け,1,hub_b_l,PETG,3,40,42.3 × 41.9 × 26.4
+pawls_l,爪の板,2,pawls_a_l pawls_b_l,PETG,4,100,40.2 × 26.4 × 3.5
+loose_b_l,空回り歯車,1,loose_b_l,PETG,3,30,56.0 × 55.8 × 9.9
+idler_post,中継ぎ歯車の軸,1,idler_post,PETG,5,100,8.0 × 8.0 × 10.1
+lever_l,レバー,1,lever_l,PETG,4,60,122.5 × 85.0 × 27.0
+lever_r,レバーの右の腕,1,lever_r,PETG,4,50,50.8 × 36.2 × 12.2
+lever_rod,レバーの軸,1,lever_rod,PETG,5,100,96.1 × 9.0 × 7.6
+dial_shaft,ダイヤルの軸,1,dial_shaft,PETG,5,100,95.8 × 11.4 × 5.6
+pinion_l,ダイヤルの歯車,1,pinion_l,PETG,4,60,37.9 × 37.9 × 21.6
+pinion_r,ダイヤルの歯車,1,pinion_r,PETG,4,60,37.9 × 37.9 × 21.6
+dial_ratchet,ダイヤルの戻り止め,1,dial_ratchet,PETG,4,60,25.9 × 23.8 × 4.0
+dial,ダイヤル,1,dial,PETG,3,25,59.2 × 59.2 × 15.8
+dial_spring,ダイヤルを0へ戻すばね,1,dial_spring,PETG,2,100,34.0 × 27.1 × 8.0
+dial_pawl,ダイヤルの爪,1,dial_pawl,PETG,4,100,22.9 × 14.7 × 8.0
+lock_disc,止めの円板,1,lock_disc,PETG,4,50,40.0 × 40.0 × 6.3
+snap_spring,クランクを真上で止めるばね,1,snap_spring,PETG,4,100,35.5 × 30.3 × 7.5

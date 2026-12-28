@@ -1,0 +1,14 @@
+partdown 3
+part "M3皿ねじ 16 mm" {
+  material "304 stainless"
+  color "#b9c0c4"
+  bought
+  designation "M3 × 16 mm 六角穴付き皿ボルト (ISO 10642)"
+  // z は頭の向き。原点は頭の座
+  sketch plan on xy { outline = circle(d: 3 mm) }
+  shank = extrude(plan, 16 mm, down: true)
+  sketch head_plan on xz { cone = polygon([[0, 0], [3.0 mm, 0], [1.5 mm, -1.5 mm], [0, -1.5 mm]]) }
+  head = revolve(head_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

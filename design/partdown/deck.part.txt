@@ -1,0 +1,47 @@
+partdown 3
+part "数字のカバー" {
+  material "PETG"
+  color "#2b3a42"
+  made by print(walls: 3, infill: 20)
+  // 2本の車の上を覆う板
+  sketch shell_plan on yz {
+    outer = circle(r: 28.2 mm) + circle(r: 28.2 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 56.4 mm, center: [-26.25 mm, 0])
+    inner = circle(r: 26.4 mm) + circle(r: 26.4 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 52.8 mm, center: [-26.25 mm, 0])
+    lower = rect(200 mm, 60 mm, center: [-26 mm, -32 mm])
+    outline = outer - inner - lower
+  }
+  shell_wall = extrude(shell_plan, 58.2 mm, both: true)
+  // 両側の歯車カバーが内へずれないようにする段
+  sketch rib_plan on yz {
+    outer = circle(r: 29.8 mm) + circle(r: 29.8 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 59.6 mm, center: [-26.25 mm, 0])
+    inner = circle(r: 27 mm) + circle(r: 27 mm, center: [-52.5 mm, 0]) + rect(52.5 mm, 54 mm, center: [-26.25 mm, 0])
+    lower = rect(200 mm, 60 mm, center: [-26 mm, -32 mm])
+    outline = outer - inner - lower
+  }
+  rib_right = extrude(rib_plan, 2 mm, from: 25.4 mm)
+  rib_left = mirror(rib_right, across: yz)
+  // 左右の側板からのねじを受ける耳。内側の面にナットのくぼみ
+  sketch lug_plan on yz(22.4 mm) { lug = rect(10 mm, 12 mm, center: [-26.25 mm, 33 mm]) }
+  lug_right = extrude(lug_plan, 6.7 mm)
+  sketch gusset_plan on xz(21.25 mm) { gusset = polygon([[22.4 mm, 27 mm], [22.4 mm, 39 mm], [10.4 mm, 27 mm]]) }
+  gusset_right = extrude(gusset_plan, 10 mm)
+  lug_left = mirror(lug_right, across: yz)
+  gusset_left = mirror(gusset_right, across: yz)
+  lug_holes = hole(lug_right.right, at: [-26.25 mm, 34.5 mm], d: 3.4 mm)
+  sketch nut_right_plan on yz(24.9 mm) { nut = move(ngon(6, across: 5.7 mm), by: [-26.25 mm, 34.5 mm]) }
+  nut_right = cut(nut_right_plan, depth: 30 mm)
+  sketch nut_left_plan on yz(5.1 mm) { nut = move(ngon(6, across: 5.7 mm), by: [-26.25 mm, 34.5 mm]) }
+  nut_left = cut(nut_left_plan, depth: 30.0 mm)
+  // 答え(奥)と入力(手前)の窓
+  sketch window_plan on xy(40 mm) {
+    windows = rect(7.6 mm, 7 mm, center: [17.3 mm, 0 mm], corner: 1 mm) + rect(7.6 mm, 7 mm, center: [-17.3 mm, 0 mm], corner: 1 mm) + rect(7.6 mm, 7 mm, center: [17.3 mm, -52.5 mm], corner: 1 mm) + rect(7.6 mm, 7 mm, center: [-17.3 mm, -52.5 mm], corner: 1 mm)
+  }
+  windows = cut(window_plan, depth: 30 mm)
+  // 答えの車を0へ戻すとき、指で歯を送る口
+  sketch thumb_plan on xz(-5 mm) { mouths = rect(6.6 mm, 13 mm, center: [23.7 mm, 13 mm], corner: 1 mm) + rect(6.6 mm, 13 mm, center: [-23.7 mm, 13 mm], corner: 1 mm) }
+  mouths = cut(thumb_plan, depth: 40 mm)
+  // 0のしるし
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(shell_wall.left, at: [0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

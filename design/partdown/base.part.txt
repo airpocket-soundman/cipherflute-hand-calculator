@@ -1,0 +1,60 @@
+partdown 3
+part "台" {
+  material "PETG"
+  color "#e6ddca"
+  made by print(walls: 4, infill: 25)
+  // 底の板
+  sketch plan on xy(-45 mm) { outline = rect(82 mm, 122.5 mm, center: [0, -20.25 mm], corner: 2 mm) }
+  plate = extrude(plan, 4 mm)
+  // 側板をねじで留める両端の土手
+  sketch rail_plan on plate.top { rails = rect(8 mm, 122.5 mm, center: [37 mm, -20.25 mm]) + rect(8 mm, 122.5 mm, center: [-37 mm, -20.25 mm]) }
+  rails = extrude(rail_plan, 3.3 mm)
+  screws_right = hole(plate.right, at: [[26 mm, -41.3 mm], [-26.25 mm, -41.3 mm], [-66 mm, -41.3 mm]], d: 3.4 mm, depth: 14 mm)
+  screws_left = hole(plate.left, at: [[-26 mm, -41.3 mm], [26.25 mm, -41.3 mm], [66 mm, -41.3 mm]], d: 3.4 mm, depth: 14 mm)
+  // 側板のねじが入るナットを、上から落とす溝
+  sketch nut_plan on rails.top { slots = repeat(rect(2.7 mm, 5.7 mm), at: [[37.4 mm, 26 mm], [37.4 mm, -26.25 mm], [37.4 mm, -66 mm], [-37.4 mm, 26 mm], [-37.4 mm, -26.25 mm], [-37.4 mm, -66 mm]]) }
+  nut_slots = cut(nut_plan, depth: 6.9 mm)
+  // レバーの右の腕が通る切り欠き
+  sketch arm_plan on xy(-26 mm) { gap = rect(6 mm, 28 mm, center: [25.8 mm, -83 mm]) }
+  arm_gap = cut(arm_plan, depth: 20.0 mm)
+  // ダイヤルの戻り止めの爪が入る受け
+  sketch pawl_plan on plate.top { block = rect(12 mm, 13 mm, center: [2 mm, -70 mm]) - rect(8.3 mm, 9.3 mm, center: [2 mm, -70 mm]) }
+  pawl_block = extrude(pawl_plan, 6 mm)
+  pawl_hole = hole(plate.bottom, at: [2 mm, 70 mm], d: 3.4 mm)
+  frame pawl_bolt = place(origin: [2 mm, -70 mm, -45 mm], z: [0, 0, -1], x: [1, 0, 0])
+  web_screws = hole(plate.bottom, at: [[0, 0, -45 mm], [0, -40 mm, -45 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // 止めばねの足が入る受け
+  sketch spring_plan on plate.top {
+    blocks = repeat(rect(7 mm, 13 mm), at: [[25.4 mm, 34.5 mm], [-25.4 mm, 34.5 mm], [25.4 mm, -17.5 mm], [-25.4 mm, -17.5 mm]])
+    slots = repeat(rect(3.1 mm, 9.2 mm), at: [[25.4 mm, 34.5 mm], [-25.4 mm, 34.5 mm], [25.4 mm, -17.5 mm], [-25.4 mm, -17.5 mm]])
+    outline = blocks - slots
+  }
+  spring_blocks = extrude(spring_plan, 6 mm)
+  // 止めばねの強さを下から六角レンチで決める、止めねじの台
+  sketch boss_plan on xy(-41 mm) { bosses = repeat(circle(r: 3.6 mm), at: [[25.4 mm, 17.5 mm], [-25.4 mm, 17.5 mm], [25.4 mm, -34.5 mm], [-25.4 mm, -34.5 mm]]) }
+  bosses = extrude(boss_plan, 5 mm)
+  tension_holes = hole(plate.bottom, at: [[25.4 mm, 17.5 mm, -45 mm], [-25.4 mm, 17.5 mm, -45 mm], [25.4 mm, -34.5 mm, -45 mm], [-25.4 mm, -34.5 mm, -45 mm]], d: 2.7 mm, depth: 9 mm)
+  frame tension = axis(tension_holes, at: plate.bottom)
+  frame tension_0 = place(origin: [25.4 mm, 17.5 mm, -50.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_nut_0 = place(origin: [25.4 mm, 17.5 mm, -45.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_1 = place(origin: [-25.4 mm, 17.5 mm, -50.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_nut_1 = place(origin: [-25.4 mm, 17.5 mm, -45.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_2 = place(origin: [25.4 mm, -34.5 mm, -50.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_nut_2 = place(origin: [25.4 mm, -34.5 mm, -45.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_3 = place(origin: [-25.4 mm, -34.5 mm, -50.75 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tension_nut_3 = place(origin: [-25.4 mm, -34.5 mm, -45.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame web_seats = axis(web_screws, at: plate.bottom)
+  frame spring_ar = place(origin: [25.4 mm, 34.5 mm, -41 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame spring_al = place(origin: [-25.4 mm, 34.5 mm, -41 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame spring_br = place(origin: [25.4 mm, -17.5 mm, -41 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame spring_bl = place(origin: [-25.4 mm, -17.5 mm, -41 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame pawl = place(origin: [0, -70 mm, -41 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame nut_r0 = place(origin: [38.6 mm, 26 mm, -41.3 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame nut_r1 = place(origin: [38.6 mm, -26.25 mm, -41.3 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame nut_r2 = place(origin: [38.6 mm, -66 mm, -41.3 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame nut_l0 = place(origin: [-38.6 mm, 26 mm, -41.3 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame nut_l1 = place(origin: [-38.6 mm, -26.25 mm, -41.3 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame nut_l2 = place(origin: [-38.6 mm, -66 mm, -41.3 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

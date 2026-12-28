@@ -1,0 +1,16 @@
+partdown 3
+part "同期歯車" {
+  material "PETG"
+  color "#2f7f86"
+  made by print(walls: 3, infill: 40)
+  param tooth_turn = 0 deg in -20..20 deg "歯の位相"
+  param round_bore: count = 0 in 0..1 "丸穴 (1) か二面取り (0)"
+  // クランクの軸と入力の車の軸を同じ向きに同じだけ回す
+  sketch plan on xy { teeth = turn(gear(18, module: 1.75 mm, backlash: 0.2 mm), tooth_turn)
+    flat_bore = circle(d: 9.2 mm) & rect(30 mm, 7.8 mm)
+    outline = teeth - flat_bore }
+  gear = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

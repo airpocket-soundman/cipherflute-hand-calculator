@@ -1,0 +1,26 @@
+partdown 3
+part "答えの車の軸" {
+  material "PETG"
+  color "#8d989e"
+  made by print(walls: 5, infill: 100)
+  // 二面取りの丸棒。寝かせて印刷する
+  sketch plan on xy { outline = circle(d: 9.0 mm) & rect(30 mm, 7.6 mm) }
+  rod = extrude(plan, 97 mm)
+  // 段から先は細く、カバーの内側に当たって抜けない。端にナットを横から入れ、クランクを留める
+  sketch neck_plan on rod.top { outline = circle(d: 8.1 mm) & rect(30 mm, 6.8 mm, center: [0, -0.4 mm]) }
+  neck = extrude(neck_plan, 15 mm)
+  crank_hole = hole(neck.top, at: [0, 0], d: 3.4 mm, depth: 9.5 mm)
+  sketch nut_plan on xy(109.7 mm) { pocket = rect(5.7 mm, 20 mm, center: [0, 6.7 mm]) }
+  nut_slot = cut(nut_plan, depth: 2.7 mm)
+  frame nut = place(origin: [0, 0, 107.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // 原点から 45 mm の所が中央の板の中心。z は右向き
+  frame back_seat = place(origin: [0, 0, 45 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame gear_seat = place(origin: [0, 0, 91.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_seat = place(origin: [0, 0, 100.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame disc_r = place(origin: [0, 0, 54.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame disc_l = place(origin: [0, 0, 35.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame disc_r_far = place(origin: [0, 0, 54.5 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame disc_l_far = place(origin: [0, 0, 35.5 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, -3.8 mm, 48 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
